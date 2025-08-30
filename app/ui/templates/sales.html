@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales History</title>
+</head>
+<body>
+    <h1>Sales History</h1>
+    <form action="{{ url_for('ui.add_sale') }}" method="post">
+        <input type="text" name="domain" placeholder="Domain" required>
+        <input type="number" step="0.01" name="profit" placeholder="Profit" required>
+        <input type="text" name="notes" placeholder="Notes">
+        <button type="submit">Add Sale</button>
+    </form>
+    <ul>
+    {% for s in sales %}
+        <li>{{ s.date.strftime("%Y-%m-%d") }} – <b>{{ s.domain }}</b>: ${{ "%.2f"|format(s.profit) }} ({{ s.notes }})</li>
+    {% else %}
+        <li>No sales recorded yet.</li>
+    {% endfor %}
+    </ul>
+    <a href="{{ url_for('ui.home') }}">Back</a>
+</body>
+</html>

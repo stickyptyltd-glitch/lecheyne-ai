@@ -1,0 +1,43 @@
+flask
+flask_sqlalchemy
+flask_migrate
+tldextract
+requests
+beautifulsoup4
+pandas
+scikit-learn
+
+# Core web framework
+Flask==3.0.3
+
+# Database ORM + migrations
+SQLAlchemy==2.0.32
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.0.7
+alembic==1.13.2
+
+# Environment variables
+python-dotenv==1.0.1
+
+# Data processing / stats
+pandas==2.2.2
+numpy==2.0.1
+
+# Web scraping & APIs (for domain data, backlinks, etc.)
+requests==2.32.3
+beautifulsoup4==4.12.3
+lxml==5.3.0
+
+# Machine learning / valuation (optional but useful)
+scikit-learn==1.5.1
+
+# Plotting & charts (for profit projection UI)
+matplotlib==3.9.2
+
+# Optional: currency conversion / time utilities
+forex-python==1.8
+python-dateutil==2.9.0
+cryptography==43.0.3
+pytest==8.3.3
+pytest-cov==5.0.0
+pip-audit==2.7.3

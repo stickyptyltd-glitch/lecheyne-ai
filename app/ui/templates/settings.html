@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Settings</h2>
+  <form method="post">
+    <label>
+      <input type="checkbox" name="namecheap" {% if env.get('NAMECHEAP_API_ENABLED','false') in ['1','true','True','on'] %}checked{% endif %}>
+      Enable Namecheap API (placeholder)
+    </label><br>
+    <label>
+      <input type="checkbox" name="godaddy" {% if env.get('GODADDY_API_ENABLED','false') in ['1','true','True','on'] %}checked{% endif %}>
+      Enable GoDaddy API (placeholder)
+    </label><br>
+    <label>
+      <input type="checkbox" name="flippa_edit" {% if env.get('FLIPPA_EDIT_ENABLED','false') in ['1','true','True','on'] %}checked{% endif %}>
+      Enable Flippa auto-edit (placeholder)
+    </label><br><br>
+    <button class="btn" type="submit">Save</button>
+  </form>
+</div>
+{% endblock %}

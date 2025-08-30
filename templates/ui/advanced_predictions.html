@@ -1,0 +1,557 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Advanced Predictions - Domain Reseller</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body { 
+            font-family: system-ui, arial; 
+            margin: 24px; 
+            max-width: 1200px; 
+            line-height: 1.6;
+        }
+        .container { 
+            display: grid; 
+            gap: 24px; 
+            margin-bottom: 24px; 
+        }
+        .card { 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            padding: 20px; 
+            background: #f9f9f9; 
+        }
+        .card h3 { 
+            margin-top: 0; 
+            color: #333; 
+        }
+        .form-group { 
+            margin-bottom: 16px; 
+        }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 4px; 
+            font-weight: 500; 
+        }
+        .form-group input, .form-group select { 
+            width: 100%; 
+            padding: 8px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            box-sizing: border-box; 
+        }
+        button { 
+            background: #007cba; 
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 14px; 
+        }
+        button:hover { 
+            background: #005a87; 
+        }
+        .results { 
+            margin-top: 20px; 
+            padding: 16px; 
+            background: #fff; 
+            border-left: 4px solid #007cba; 
+            border-radius: 4px; 
+            white-space: pre-wrap; 
+            font-family: monospace; 
+            font-size: 12px; 
+        }
+        .hidden { 
+            display: none; 
+        }
+        .loading { 
+            opacity: 0.6; 
+            pointer-events: none; 
+        }
+        .risk-low { 
+            color: #28a745; 
+        }
+        .risk-medium { 
+            color: #ffc107; 
+        }
+        .risk-high { 
+            color: #dc3545; 
+        }
+        .grid-2 { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 24px; 
+        }
+        .metric { 
+            display: inline-block; 
+            margin: 4px 8px 4px 0; 
+            padding: 4px 8px; 
+            background: #e9ecef; 
+            border-radius: 4px; 
+            font-size: 12px; 
+        }
+        @media (max-width: 768px) { 
+            .grid-2 { 
+                grid-template-columns: 1fr; 
+            } 
+        }
+    </style>
+</head>
+<body>
+    <h1>Advanced Domain Predictions</h1>
+    <p>Comprehensive prediction suite with ML valuation, competitive analysis, risk assessment, and demand forecasting.</p>
+
+    <div class="grid-2">
+        <!-- ML Valuation -->
+        <div class="card">
+            <h3>🤖 ML-Based Valuation</h3>
+            <form id="valuationForm">
+                <div class="form-group">
+                    <label>Domain Name</label>
+                    <input type="text" id="valDomain" placeholder="example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Domain Rating (DR)</label>
+                    <input type="number" id="valDR" value="25" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label>Domain Authority (DA)</label>
+                    <input type="number" id="valDA" value="30" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label>Referring Domains</label>
+                    <input type="number" id="valRefDomains" value="150" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Organic Traffic</label>
+                    <input type="number" id="valTraffic" value="500" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Spam %</label>
+                    <input type="number" id="valSpam" value="5" min="0" max="100" step="0.1">
+                </div>
+                <button type="submit">Get ML Valuation</button>
+            </form>
+            <div id="valuationResults" class="results hidden"></div>
+        </div>
+
+        <!-- Market Trends -->
+        <div class="card">
+            <h3>📈 Market Trend Analysis</h3>
+            <form id="trendsForm">
+                <div class="form-group">
+                    <label>TLD</label>
+                    <select id="trendTLD">
+                        <option value=".com">.com</option>
+                        <option value=".io">.io</option>
+                        <option value=".ai">.ai</option>
+                        <option value=".co">.co</option>
+                        <option value=".net">.net</option>
+                        <option value=".org">.org</option>
+                    </select>
+                </div>
+                <button type="submit">Analyze Trends</button>
+            </form>
+            <div id="trendsResults" class="results hidden"></div>
+        </div>
+
+        <!-- Competitive Analysis -->
+        <div class="card">
+            <h3>🎯 Competitive Analysis</h3>
+            <form id="competitiveForm">
+                <div class="form-group">
+                    <label>Target Domain</label>
+                    <input type="text" id="compDomain" placeholder="example.com" required>
+                </div>
+                <button type="submit">Analyze Competition</button>
+            </form>
+            <div id="competitiveResults" class="results hidden"></div>
+        </div>
+
+        <!-- Risk Assessment -->
+        <div class="card">
+            <h3>⚠️ Investment Risk Assessment</h3>
+            <form id="riskForm">
+                <div class="form-group">
+                    <label>Domain Name</label>
+                    <input type="text" id="riskDomain" placeholder="example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Domain Rating</label>
+                    <input type="number" id="riskDR" value="25" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label>Asking Price ($)</label>
+                    <input type="number" id="riskPrice" value="1200" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Predicted Value ($)</label>
+                    <input type="number" id="riskValue" value="1000" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Market Trend</label>
+                    <select id="riskTrend">
+                        <option value="stable">Stable</option>
+                        <option value="increasing">Increasing</option>
+                        <option value="decreasing">Decreasing</option>
+                    </select>
+                </div>
+                <button type="submit">Assess Risk</button>
+            </form>
+            <div id="riskResults" class="results hidden"></div>
+        </div>
+
+        <!-- Demand Forecasting -->
+        <div class="card">
+            <h3>🔮 Demand Forecasting</h3>
+            <form id="demandForm">
+                <div class="form-group">
+                    <label>Forecast Type</label>
+                    <select id="demandType" onchange="toggleDemandInputs()">
+                        <option value="domain">Specific Domain</option>
+                        <option value="niche">Industry Niche</option>
+                    </select>
+                </div>
+                <div class="form-group" id="domainInput">
+                    <label>Domain Name</label>
+                    <input type="text" id="demandDomain" placeholder="example.com">
+                </div>
+                <div class="form-group hidden" id="nicheInput">
+                    <label>Industry Niche</label>
+                    <select id="demandNiche">
+                        <option value="ai">AI/Artificial Intelligence</option>
+                        <option value="crypto">Cryptocurrency</option>
+                        <option value="saas">SaaS/Software</option>
+                        <option value="health">Healthcare</option>
+                        <option value="ecommerce">E-commerce</option>
+                        <option value="finance">Finance</option>
+                        <option value="education">Education</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Forecast Months</label>
+                    <input type="number" id="demandMonths" value="12" min="1" max="24">
+                </div>
+                <button type="submit">Generate Forecast</button>
+            </form>
+            <div id="demandResults" class="results hidden"></div>
+        </div>
+
+        <!-- Time to Sell -->
+        <div class="card">
+            <h3>⏱️ Time to Sell Prediction</h3>
+            <form id="timeForm">
+                <div class="form-group">
+                    <label>Domain Name</label>
+                    <input type="text" id="timeDomain" placeholder="example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Domain Rating</label>
+                    <input type="number" id="timeDR" value="25" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label>Domain Authority</label>
+                    <input type="number" id="timeDA" value="30" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label>Market Trend</label>
+                    <select id="timeTrend">
+                        <option value="stable">Stable</option>
+                        <option value="increasing">Increasing</option>
+                        <option value="decreasing">Decreasing</option>
+                    </select>
+                </div>
+                <button type="submit">Predict Time to Sell</button>
+            </form>
+            <div id="timeResults" class="results hidden"></div>
+        </div>
+    </div>
+
+    <!-- ROI Portfolio Optimization -->
+    <div class="card">
+        <h3>💰 Portfolio ROI Optimization</h3>
+        <form id="roiForm">
+            <div class="form-group">
+                <label>Total Budget ($)</label>
+                <input type="number" id="roiBudget" value="10000" min="1000">
+            </div>
+            <div class="form-group">
+                <label>Maximum Risk Level</label>
+                <select id="roiMaxRisk">
+                    <option value="0.4">Conservative (40%)</option>
+                    <option value="0.6" selected>Moderate (60%)</option>
+                    <option value="0.8">Aggressive (80%)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Sample Domains (JSON format)</label>
+                <textarea id="roiDomains" rows="8" style="width: 100%; font-family: monospace; font-size: 12px;">[
+    {
+        "domain": "example1.com",
+        "asking_price": 2000,
+        "predicted_value": 2500,
+        "dr": 35,
+        "spam_pct": 3
+    },
+    {
+        "domain": "example2.io",
+        "asking_price": 3000,
+        "predicted_value": 3200,
+        "dr": 42,
+        "spam_pct": 8
+    }
+]</textarea>
+            </div>
+            <button type="submit">Optimize Portfolio</button>
+        </form>
+        <div id="roiResults" class="results hidden"></div>
+    </div>
+
+    <script>
+        // Utility functions
+        function showLoading(form) {
+            form.classList.add('loading');
+        }
+
+        function hideLoading(form) {
+            form.classList.remove('loading');
+        }
+
+        function showResults(resultsElement, data) {
+            resultsElement.textContent = JSON.stringify(data, null, 2);
+            resultsElement.classList.remove('hidden');
+        }
+
+        function handleError(resultsElement, error) {
+            resultsElement.textContent = `Error: ${error.message || 'Unknown error occurred'}`;
+            resultsElement.classList.remove('hidden');
+        }
+
+        // Toggle demand forecasting inputs
+        function toggleDemandInputs() {
+            const type = document.getElementById('demandType').value;
+            const domainInput = document.getElementById('domainInput');
+            const nicheInput = document.getElementById('nicheInput');
+            
+            if (type === 'domain') {
+                domainInput.classList.remove('hidden');
+                nicheInput.classList.add('hidden');
+                document.getElementById('demandDomain').required = true;
+            } else {
+                domainInput.classList.add('hidden');
+                nicheInput.classList.remove('hidden');
+                document.getElementById('demandDomain').required = false;
+            }
+        }
+
+        // ML Valuation
+        document.getElementById('valuationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const results = document.getElementById('valuationResults');
+            
+            showLoading(form);
+            
+            try {
+                const response = await fetch('/prediction/api/advanced-valuation', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        domain: document.getElementById('valDomain').value,
+                        dr: parseInt(document.getElementById('valDR').value),
+                        da: parseInt(document.getElementById('valDA').value),
+                        ref_domains: parseInt(document.getElementById('valRefDomains').value),
+                        organic_traffic: parseInt(document.getElementById('valTraffic').value),
+                        spam_pct: parseFloat(document.getElementById('valSpam').value)
+                    })
+                });
+                
+                const data = await response.json();
+                showResults(results, data);
+            } catch (error) {
+                handleError(results, error);
+            } finally {
+                hideLoading(form);
+            }
+        });
+
+        // Market Trends
+        document.getElementById('trendsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const results = document.getElementById('trendsResults');
+            
+            showLoading(form);
+            
+            try {
+                const response = await fetch('/prediction/api/market-trends', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        tld: document.getElementById('trendTLD').value
+                    })
+                });
+                
+                const data = await response.json();
+                showResults(results, data);
+            } catch (error) {
+                handleError(results, error);
+            } finally {
+                hideLoading(form);
+            }
+        });
+
+        // Competitive Analysis
+        document.getElementById('competitiveForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const results = document.getElementById('competitiveResults');
+            
+            showLoading(form);
+            
+            try {
+                const response = await fetch('/prediction/api/competitive-analysis', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        domain: document.getElementById('compDomain').value
+                    })
+                });
+                
+                const data = await response.json();
+                showResults(results, data);
+            } catch (error) {
+                handleError(results, error);
+            } finally {
+                hideLoading(form);
+            }
+        });
+
+        // Risk Assessment
+        document.getElementById('riskForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const results = document.getElementById('riskResults');
+            
+            showLoading(form);
+            
+            try {
+                const response = await fetch('/prediction/api/risk-assessment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        domain: document.getElementById('riskDomain').value,
+                        dr: parseInt(document.getElementById('riskDR').value),
+                        asking_price: parseInt(document.getElementById('riskPrice').value),
+                        predicted_value: parseInt(document.getElementById('riskValue').value),
+                        market_trend: document.getElementById('riskTrend').value
+                    })
+                });
+                
+                const data = await response.json();
+                showResults(results, data);
+            } catch (error) {
+                handleError(results, error);
+            } finally {
+                hideLoading(form);
+            }
+        });
+
+        // Demand Forecasting
+        document.getElementById('demandForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const results = document.getElementById('demandResults');
+            
+            showLoading(form);
+            
+            try {
+                const type = document.getElementById('demandType').value;
+                const payload = {
+                    months: parseInt(document.getElementById('demandMonths').value)
+                };
+                
+                if (type === 'domain') {
+                    payload.domain = document.getElementById('demandDomain').value;
+                } else {
+                    payload.niche = document.getElementById('demandNiche').value;
+                }
+                
+                const response = await fetch('/prediction/api/demand-forecast', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await response.json();
+                showResults(results, data);
+            } catch (error) {
+                handleError(results, error);
+            } finally {
+                hideLoading(form);
+            }
+        });
+
+        // Time to Sell
+        document.getElementById('timeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const results = document.getElementById('timeResults');
+            
+            showLoading(form);
+            
+            try {
+                const response = await fetch('/prediction/api/time-to-sell', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        domain: document.getElementById('timeDomain').value,
+                        dr: parseInt(document.getElementById('timeDR').value),
+                        da: parseInt(document.getElementById('timeDA').value),
+                        market_trend: document.getElementById('timeTrend').value
+                    })
+                });
+                
+                const data = await response.json();
+                showResults(results, data);
+            } catch (error) {
+                handleError(results, error);
+            } finally {
+                hideLoading(form);
+            }
+        });
+
+        // ROI Optimization
+        document.getElementById('roiForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const results = document.getElementById('roiResults');
+            
+            showLoading(form);
+            
+            try {
+                const domains = JSON.parse(document.getElementById('roiDomains').value);
+                
+                const response = await fetch('/prediction/api/roi-optimization', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        domains: domains,
+                        budget: parseInt(document.getElementById('roiBudget').value),
+                        max_risk: parseFloat(document.getElementById('roiMaxRisk').value)
+                    })
+                });
+                
+                const data = await response.json();
+                showResults(results, data);
+            } catch (error) {
+                handleError(results, error);
+            } finally {
+                hideLoading(form);
+            }
+        });
+    </script>
+</body>
+</html>

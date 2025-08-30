@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Data Upload{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Upload Data</h2>
+  <p>Accepts <b>sales.json</b> and <b>backlinks.csv</b>.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button class="btn" type="submit">Upload</button>
+  </form>
+  <div style="margin-top:12px">
+    {% if files.sales_json %}<div>sales.json: {{ files.sales_json }}</div>{% endif %}
+    {% if files.backlinks_csv %}<div>backlinks.csv: {{ files.backlinks_csv }}</div>{% endif %}
+  </div>
+</div>
+{% endblock %}

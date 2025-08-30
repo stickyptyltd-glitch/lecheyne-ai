@@ -1,0 +1,13 @@
+[Unit]
+Description=Renew Let's Encrypt certificates (docker compose certbot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/domain_reseller/versions/ver 3/domain_reseller
+ExecStart=/bin/bash -lc './tools/certbot_renew.sh'
+User=root
+
+[Install]
+WantedBy=multi-user.target

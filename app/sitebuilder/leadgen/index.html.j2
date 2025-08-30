@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head>
+  <meta charset="utf-8"><title>{{ title }}</title>
+  <link rel="stylesheet" href="styles.css"><meta name="viewport" content="width=device-width,initial-scale=1">
+</head><body><div class="container">
+  <section class="hero"><h1>{{ title }}</h1><p>{{ tagline }}</p></section>
+  <div class="card">
+    <h2>Get a Quote</h2>
+    <form action="{{ lead_form_action }}" method="post">
+      {% for f in lead_fields %}
+      <label>{{ f|capitalize }} <input name="{{ f }}" required></label>
+      {% endfor %}
+      <button class="btn" type="submit">Request Quote</button>
+    </form>
+  </div>
+  <footer>© {{ domain }}</footer>
+</div></body></html>

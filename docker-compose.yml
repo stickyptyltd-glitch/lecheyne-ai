@@ -1,0 +1,122 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: versions/ver 3/domain_reseller/Dockerfile
+    container_name: lecheyne_ai_app
+    env_file:
+      - ./.env
+    environment:
+      FLASK_ENV: production
+      PYTHONPATH: /app
+      PROMETHEUS_MULTIPROC_DIR: /tmp/prom_metrics
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./static:/app/static:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/readyz').getcode()==200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  db:
+    image: postgres:15-alpine
+    container_name: lecheyne_ai_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: domain
+      POSTGRES_USER: domain
+      POSTGRES_PASSWORD: domain
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: lecheyne_ai_nginx
+    profiles: ["plain"]
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+    volumes:
+      - ./docs/deploy/nginx.container.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./static:/var/www/lecheyne_ai/static:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/nginx-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  nginx_tls:
+    image: nginx:1.27-alpine
+    container_name: lecheyne_ai_nginx_tls
+    profiles: ["tls"]
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - SERVER_NAME=${SERVER_NAME:-example.com}
+    volumes:
+      - ./docs/deploy/nginx.container.tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - letsencrypt:/etc/letsencrypt:ro
+      - acme:/var/www/letsencrypt:ro
+      - ./static:/var/www/lecheyne_ai/static:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/nginx-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  blackbox:
+    image: prom/blackbox-exporter:latest
+    container_name: lecheyne_ai_blackbox
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    ports:
+      - "9115:9115"
+
+  certbot:
+    image: certbot/certbot
+    container_name: lecheyne_ai_certbot
+    profiles: ["tls"]
+    environment:
+      - SERVER_NAME=${SERVER_NAME:-example.com}
+    volumes:
+      - letsencrypt:/etc/letsencrypt
+      - acme:/var/www/letsencrypt
+    entrypoint: ["/bin/sh","-c"]
+    # Command is provided via Makefile targets (init/renew)
+    command: ["echo", "Run via make certbot-init or certbot-renew"]
+
+  npm:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: lecheyne_ai_npm
+    profiles: ["gui"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "81:81"   # Web UI
+      - "443:443"
+    volumes:
+      - npm_data:/data
+      - npm_letsencrypt:/etc/letsencrypt
+
+volumes:
+  pgdata:
+  letsencrypt:
+  acme:
+  npm_data:
+  npm_letsencrypt:

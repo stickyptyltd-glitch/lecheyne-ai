@@ -1,0 +1,53 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "iteration": 1,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "HTTP RPS",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 6},
+      "targets": [
+        {"expr": "sum(rate(http_requests_total[1m]))", "legendFormat": "rps"}
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "HTTP Latency p50/p90/p99",
+      "gridPos": {"x": 8, "y": 0, "w": 16, "h": 8},
+      "targets": [
+        {"expr": "histogram_quantile(0.5, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))", "legendFormat": "p50"},
+        {"expr": "histogram_quantile(0.9, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))", "legendFormat": "p90"},
+        {"expr": "histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))", "legendFormat": "p99"}
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Domains Processed",
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "sum(rate(domains_processed_total{outcome=\"success\"}[5m]))", "legendFormat": "success rps"},
+        {"expr": "sum(rate(domains_processed_total{outcome=\"failure\"}[5m]))", "legendFormat": "failure rps"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Pipeline Runs (5m)",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 6},
+      "targets": [
+        {"expr": "sum(increase(pipeline_runs_total{outcome=\"completed\"}[5m]))", "legendFormat": "completed"},
+        {"expr": "sum(increase(pipeline_runs_total{outcome=\"failed\"}[5m]))", "legendFormat": "failed"},
+        {"expr": "sum(increase(pipeline_runs_total{outcome=\"empty\"}[5m]))", "legendFormat": "empty"}
+      ]
+    }
+  ],
+  "schemaVersion": 36,
+  "style": "dark",
+  "tags": ["domain-reseller"],
+  "time": {"from": "now-1h", "to": "now"},
+  "timezone": "browser",
+  "title": "Domain Reseller Overview",
+  "version": 1
+}

@@ -1,0 +1,29 @@
+groups:
+  - name: domain-reseller-alerts
+    rules:
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: High 5xx error rate (>5%)
+          description: More than 5% of requests are failing with 5xx over 10 minutes.
+
+      - alert: AppNotReady
+        expr: probe_success{job="readyz"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: App readiness probes failing
+          description: The application readiness is failing for more than 5 minutes.
+
+      - alert: PipelineFailures
+        expr: increase(pipeline_runs_total{outcome="failed"}[15m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: Pipeline failures detected
+          description: One or more pipeline runs failed in the last 15 minutes.

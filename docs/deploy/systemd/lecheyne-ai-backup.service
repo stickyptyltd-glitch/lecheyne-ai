@@ -1,0 +1,13 @@
+[Unit]
+Description=Domain Reseller DB Backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/domain_reseller/versions/ver 3/domain_reseller
+ExecStart=/bin/bash -lc './tools/pg_backup.sh'
+User=www-data
+
+[Install]
+WantedBy=multi-user.target

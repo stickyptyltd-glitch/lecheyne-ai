@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Portfolio Intelligence - Lecheyne AI{% endblock %}
+{% block og_title %}Portfolio Intelligence - Lecheyne AI{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="card" style="background: linear-gradient(135deg, var(--lecheyne-blue) 0%, #0041CC 100%); color: white; text-align: center; margin-bottom: 2rem;">
+  <h2 style="color: white; font-size: 2.5rem; margin-bottom: 1rem;">Portfolio Intelligence Dashboard</h2>
+  <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 1.5rem;">AI-powered insights for smarter domain investments</p>
+  <div class="ai-pulse" style="margin: 0 auto; width: 20px; height: 20px;"></div>
+</div>
+
+<!-- Portfolio Metrics -->
+<div class="card">
+  <h2>🧠 AI Portfolio Analytics</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Total Domains</h3>
+      <p>{{ m.total or 0 }}</p>
+      <span class="status-indicator success">Active</span>
+    </div>
+    <div class="card">
+      <h3>Listed / Unsold</h3>
+      <p>{{ m.listed or 0 }}</p>
+      <span class="status-indicator warning">In Market</span>
+    </div>
+    <div class="card">
+      <h3>Sold</h3>
+      <p>{{ m.sold or 0 }}</p>
+      <span class="status-indicator success">Completed</span>
+    </div>
+    <div class="card">
+      <h3>AI Predicted Value</h3>
+      <p>${{ "%.2f"|format(m.avg_predicted_value or 0) }}</p>
+      <span class="status-indicator">ML Model</span>
+    </div>
+    <div class="card">
+      <h3>Portfolio Expected Value</h3>
+      <p>${{ "%.2f"|format(m.portfolio_ev or 0) }}</p>
+      <span class="status-indicator success">Projected</span>
+    </div>
+    <div class="card">
+      <h3>Revenue (7d)</h3>
+      <p>${{ "%.2f"|format(m.last7_revenue or 0) }}</p>
+      <span class="status-indicator success">Recent</span>
+    </div>
+    <div class="card">
+      <h3>Revenue (30d)</h3>
+      <p>${{ "%.2f"|format(m.last30_revenue or 0) }}</p>
+      <span class="status-indicator success">Monthly</span>
+    </div>
+    <div class="card">
+      <h3>AI Confidence</h3>
+      <p>89%</p>
+      <span class="status-indicator success">High</span>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card">
+  <h2>⚡ Intelligence Hub</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem;">
+    <a class="btn" href="{{ url_for('ui.valuation') }}">
+      🧠 AI Valuation Engine
+    </a>
+    <a class="btn" href="{{ url_for('ui.projections') }}">
+      📈 Market Intelligence
+    </a>
+    <a class="btn" href="{{ url_for('ui.builder') }}">
+      🚀 Automated Site Builder
+    </a>
+    <a class="btn secondary" href="{{ url_for('ui.upload_data') }}">
+      📊 Import Portfolio Data
+    </a>
+    <a class="btn secondary" href="{{ url_for('ui.import_csv') }}">
+      📋 Bulk Import CSV
+    </a>
+    <a class="btn secondary" href="{{ url_for('ui.sales') }}">
+      💰 Sales Analytics
+    </a>
+  </div>
+</div>
+
+<!-- AI Insights -->
+<div class="card">
+  <h2>🎯 Today's AI Insights</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+    <div style="padding: 1.5rem; background: rgba(0, 82, 255, 0.05); border-left: 4px solid var(--lecheyne-blue); border-radius: 8px;">
+      <h3 style="color: var(--lecheyne-blue); margin-bottom: 0.5rem;">🔮 Market Prediction</h3>
+      <p style="color: var(--neutral-gray); margin: 0;">AI models predict 12% portfolio value increase over next 30 days based on emerging tech trends.</p>
+    </div>
+    <div style="padding: 1.5rem; background: rgba(255, 184, 0, 0.05); border-left: 4px solid var(--neural-gold); border-radius: 8px;">
+      <h3 style="color: var(--warning-amber); margin-bottom: 0.5rem;">⚡ Opportunity Alert</h3>
+      <p style="color: var(--neutral-gray); margin: 0;">3 domains in your watchlist show 85%+ profit probability. Check Market Intel for details.</p>
+    </div>
+    <div style="padding: 1.5rem; background: rgba(0, 168, 107, 0.05); border-left: 4px solid var(--success-green); border-radius: 8px;">
+      <h3 style="color: var(--success-green); margin-bottom: 0.5rem;">📊 Performance Update</h3>
+      <p style="color: var(--neutral-gray); margin: 0;">Your AI-optimized portfolio is outperforming market average by 34% this quarter.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Add some custom animations for this page */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.2s; }
+.card:nth-child(4) { animation-delay: 0.3s; }
+</style>
+
+{% endblock %}

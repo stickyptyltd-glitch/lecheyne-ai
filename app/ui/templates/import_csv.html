@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Bulk Import CSV{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Bulk Import into Sales History</h2>
+  <p>CSV columns: <code>domain,status,ask,cost,sold_price,reg_date,expiry_date,niche_tag,notes</code></p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv" required>
+    <button class="btn" type="submit">Import</button>
+  </form>
+</div>
+{% endblock %}
+
+

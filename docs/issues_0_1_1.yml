@@ -1,0 +1,49 @@
+issues:
+  - title: "tests: add orchestrator edge cases and valuation corners"
+    body: |
+      Add pytest coverage for orchestrator error paths and valuation extremes.
+
+      Acceptance Criteria:
+      - Cover empty opportunities and max_batch edge values (0, 1)
+      - Valuation handles high spam and zero ref_domains without errors
+      - CI green across Python 3.10/3.11/3.12
+    labels: [tests, enhancement]
+
+  - title: "ci: enforce CHANGELOG Unreleased entry"
+    body: |
+      Add a CI check that fails if CHANGELOG.md lacks an [Unreleased] section.
+      Provide guidance in the changelog header.
+    labels: [ci, docs]
+
+  - title: "ci: add coverage reporting"
+    body: |
+      Generate test coverage and upload XML in CI.
+      Target ≥ 65% statements on app/core/*.
+    labels: [ci, tests]
+
+  - title: "security: make pip-audit required"
+    body: |
+      Make pip-audit fail CI on high severity advisories.
+      Document remediation steps in SECURITY_AND_IP.md.
+    labels: [security, ci]
+
+  - title: "ux: persist and list recent pipeline sessions"
+    body: |
+      Persist pipeline session metadata in DB and show the last 10 runs on the dashboard with deep links to results.
+    labels: [enhancement, ux]
+
+  - title: "docs: add screenshots to Walkthrough and demo link to Marketing Pack"
+    body: |
+      Add 2–3 screenshots/GIFs to docs/WALKTHROUGH.md and link a short demo video in docs/MARKETING_PACK/README.md.
+    labels: [docs, marketing]
+
+  - title: "packaging: Makefile upload via gh release upload"
+    body: |
+      Add a Makefile target to upload dist/* to the GitHub release using gh CLI.
+      Document usage in PACKAGING.md.
+    labels: [packaging, ci]
+
+  - title: "licensing: periodic revalidation with grace window"
+    body: |
+      Add optional periodic license recheck in app/core/licensing.py with a configurable grace window (e.g., 24h). Document in ACTIVATION.md.
+    labels: [licensing, security, enhancement]

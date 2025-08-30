@@ -1,0 +1,33 @@
+@ui_bp.route("/settings", methods=["GET","POST"])
+def settings():
+    """
+    Toggle flags that control automation modules.
+    Writes to .env for persistence (very simple .env writer).
+    """
+    root_env = ROOT / ".env"
+    if request.method == "POST":
+        flags = {
+            "NAMECHEAP_API_ENABLED": "true" if request.form.get("namecheap") == "on" else "false",
+            "GODADDY_API_ENABLED": "true" if request.form.get("godaddy") == "on" else "false",
+            "FLIPPA_EDIT_ENABLED": "true" if request.form.get("flippa_edit") == "on" else "false",
+        }
+        # load existing
+        current = {}
+        if root_env.exists():
+            for line in root_env.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if "=" in line and not line.strip().startswith("#"):
+                    k, v = line.split("=", 1)
+                    current[k.strip()] = v.strip()
+        # write back merged
+        current.update(flags)
+        out = "\n".join(f"{k}={v}" for k, v in current.items())
+        root_env.write_text(out + "\n", encoding="utf-8")
+        # also reflect in process env
+        for k, v in flags.items():
+            os.environ[k] = v
+        flash("Settings saved.", "success")
+        return redirect(url_for("ui.settings"))
+
+    # GET
+    env = os.environ
+    return render_template("settings.html", env=env)

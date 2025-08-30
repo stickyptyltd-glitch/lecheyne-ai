@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>{% block title %}Lecheyne AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='lecheyne-brand.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI-Powered Domain Investment Platform - Intelligence That Pays">
+  <meta name="keywords" content="domain investment, AI valuation, portfolio management, Melbourne">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <meta property="og:title" content="{% block og_title %}Lecheyne AI - Intelligence That Pays{% endblock %}">
+  <meta property="og:description" content="Transform your domain investments with cutting-edge AI technology">
+  <meta property="og:image" content="{{ url_for('static', filename='og-image.jpg') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <h1 class="brand"><a href="{{ url_for('ui.home') }}">Lecheyne AI</a></h1>
+    <nav>
+      <a href="{{ url_for('ui.home') }}">Portfolio</a>
+      <a href="{{ url_for('ui.valuation') }}">AI Valuation</a>
+      <a href="{{ url_for('ui.projections') }}">Market Intel</a>
+      <a href="{{ url_for('ui.sales') }}">Sales Hub</a>
+      <a href="{{ url_for('ui.builder') }}">Site Builder</a>
+      <a href="{{ url_for('ui.upload_data') }}">Import Data</a>
+      <a href="{{ url_for('ui.settings') }}">Settings</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  <span>© {{ 2025 }} Lecheyne AI — Sticky Pty Ltd | ABN: 74 689 285 096 | ACN: 689 285 096</span>
+</footer>
+</body>
+</html>

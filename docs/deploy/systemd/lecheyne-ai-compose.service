@@ -1,0 +1,15 @@
+[Unit]
+Description=Lecheyne AI docker compose stack
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/lecheyne-ai
+ExecStart=/usr/bin/docker compose -f docker-compose.yml --profile plain up -d
+ExecStop=/usr/bin/docker compose -f docker-compose.yml down
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target
